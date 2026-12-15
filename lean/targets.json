@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dee0a3476ad8f04104259cbc1909ba8c35cccabf06ae08b6621dee12d9135810",
-      "source": {
-        "revision": "21d026491260c99f4bc11ff6b4302a422ef8e432",
-        "path": "README.md",
-        "sha256": "502d08b8cc232e085e8ea2b250c4910cd9bd56a4f0d028f6c1340a9bf2a03809",
-        "authors": [
-          "Paul Erdős",
-          "M. V. Subbarao"
-        ],
-        "locator": "Section 4, printed page 125, item (ii), second sentence. The iteration count is defined on printed page 123.",
-        "prior_credit": "S. S. Pillai established pointwise bounds for the iteration count. Paul Erdős, Andrew Granville, Carl Pomerance and Claudia Spiro established a conditional normal order. Plasma AI established the existence of the natural-density limit and the closed bounds for it. Endpoint equality remains unresolved in the cited evidence."
-      },
       "reading": {
         "en": {
           "statement": "Suppose that $R(n)/\\log n$ converges to a real number $\\alpha$ in natural density. Does $\\alpha=\\frac{1}{\\log 2}$ or $\\alpha=\\frac{1}{\\log 3}$ hold?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与苏巴拉奥的欧拉函数迭代极限端点问题",
           "value": "记录 1972 年原刊对归一化欧拉函数迭代次数的自然密度极限所提出的端点取值问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Starting at n = 2 makes log n positive and gives R(2) = 1. Omitting 0 and 1 changes each prefix count by at most two. At N > 0 the denominator is N, and the cutoff N = 0 has no effect on the limit.",
+        "correspondence": {
+          "conclusion": "The limit is equal to 1/log 2 or 1/log 3. Lean uses the disjunction α = 1 / Real.log 2 ∨ α = 1 / Real.log 3.",
+          "correspondence": "The two localized manuscripts match the Lean definitions and the implication. The positive-error density condition is equivalent to ordinary convergence along a single set of natural density one.",
+          "definitions": "Printed page 119 gives the positive iteration convention, and printed page 123 defines R(n) by the first iterate that reaches 1. The Lean definitions use the least positive totient iteration and real-valued prefix densities on ℕ.",
+          "hypotheses": "For an arbitrary real α and every positive real ε, the set of n ≥ 2 for which |R(n)/log n − α| < ε has natural density one. The density limit is taken over natural-number cutoffs.",
+          "reviewer": "site-review-D4b6cBh_fsY3RieXuTSQi_hRhxv59LAIRMH0SbTPSk8",
+          "scope": "This is the endpoint question from the second sentence of item (ii). The related frozen targets 2BF7, 287F and 2880 ask about existence of the limit, existence of a distribution function and prime factors of slow iterates, respectively.",
+          "source_statement": "Section 4, printed page 125, item (ii), second sentence of the 1972 Erdős–Subbarao article asks, “If this limit exists is it equal to 1/log 2 or 1/log 3?” The first sentence identifies the limit as that of R(n)/log n for almost all n."
+        },
+        "dependencies": "The statement imports Mathlib for totient and iteration, the infimum on ℕ, finite prefix cardinality, real logarithm and the filter limit. The historical and Plasma AI references supply mathematical context and the existence and bound results used in this audit.",
+        "domains": "The integer input n and the prefix cutoff N are natural numbers. The statement uses n ≥ 2, k ≥ 1, real α and ε, and the natural real logarithm.",
+        "evidence": {
+          "audit_sha256": "50d0d565988e0458ec012b1b05cf8a1c0c17e57321b0f438eda48cdf603f2782",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90b2fc77ae5831319b32a04f841c1a49ca8fa9aa9896590fd0aaa2d78a8c6156"
+        },
+        "nonvacuity": "The first-hit set is nonempty because positive totient iterates decrease until reaching 1. The cited Plasma AI declaration parts.ii provides a limit witness under the same density convention after deleting at most two inputs. Two distinct limits would yield disjoint density-one sets by taking ε smaller than half their distance, so the witness is unique.",
+        "preparer": "site-publication-21d026491260c99f4bc11ff6b4302a422ef8e432",
+        "reviewer": "site-review-D4b6cBh_fsY3RieXuTSQi_hRhxv59LAIRMH0SbTPSk8",
+        "source_sha256": "502d08b8cc232e085e8ea2b250c4910cd9bd56a4f0d028f6c1340a9bf2a03809",
+        "target_digest": "dee0a3476ad8f04104259cbc1909ba8c35cccabf06ae08b6621dee12d9135810"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "M. V. Subbarao"
+        ],
+        "locator": "Section 4, printed page 125, item (ii), second sentence. The iteration count is defined on printed page 123.",
+        "path": "README.md",
+        "prior_credit": "S. S. Pillai established pointwise bounds for the iteration count. Paul Erdős, Andrew Granville, Carl Pomerance and Claudia Spiro established a conditional normal order. Plasma AI established the existence of the natural-density limit and the closed bounds for it. Endpoint equality remains unresolved in the cited evidence.",
+        "revision": "21d026491260c99f4bc11ff6b4302a422ef8e432",
+        "sha256": "502d08b8cc232e085e8ea2b250c4910cd9bd56a4f0d028f6c1340a9bf2a03809"
+      },
+      "state": "ready",
+      "target_digest": "dee0a3476ad8f04104259cbc1909ba8c35cccabf06ae08b6621dee12d9135810"
     }
   }
 }
