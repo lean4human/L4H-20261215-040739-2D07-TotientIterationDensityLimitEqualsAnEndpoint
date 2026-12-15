@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "dee0a3476ad8f04104259cbc1909ba8c35cccabf06ae08b6621dee12d9135810",
       "source": {
-        "revision": "3c805d9a286fa6d2a74f9657b38838a421d1da5a",
+        "revision": "21d026491260c99f4bc11ff6b4302a422ef8e432",
         "path": "README.md",
-        "sha256": "9cedaa83498773762c14ff284310dea40a4c030473cb34e793deece8a9d6f335",
+        "sha256": "502d08b8cc232e085e8ea2b250c4910cd9bd56a4f0d028f6c1340a9bf2a03809",
         "authors": [
           "Paul Erdős",
           "M. V. Subbarao"
