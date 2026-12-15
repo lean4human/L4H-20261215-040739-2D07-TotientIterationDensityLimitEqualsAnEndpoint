@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-040739-2D07-TotientIterationDensityLimitEqualsAnEndpoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "dee0a3476ad8f04104259cbc1909ba8c35cccabf06ae08b6621dee12d9135810",
+      "source": {
+        "revision": "3c805d9a286fa6d2a74f9657b38838a421d1da5a",
+        "path": "README.md",
+        "sha256": "9cedaa83498773762c14ff284310dea40a4c030473cb34e793deece8a9d6f335",
+        "authors": [
+          "Paul Erdős",
+          "M. V. Subbarao"
+        ],
+        "locator": "Section 4, printed page 125, item (ii), second sentence. The iteration count is defined on printed page 123.",
+        "prior_credit": "S. S. Pillai established pointwise bounds for the iteration count. Paul Erdős, Andrew Granville, Carl Pomerance and Claudia Spiro established a conditional normal order. Plasma AI established the existence of the natural-density limit and the closed bounds for it. Endpoint equality remains unresolved in the cited evidence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Suppose that $R(n)/\\log n$ converges to a real number $\\alpha$ in natural density. Does $\\alpha=\\frac{1}{\\log 2}$ or $\\alpha=\\frac{1}{\\log 3}$ hold?",
+          "title": "Erdős–Subbarao endpoint question for totient iterations",
+          "value": "Records the 1972 question about the value of the natural-density limit of the normalized totient iteration count."
+        },
+        "zh": {
+          "statement": "假设 $R(n)/\\log n$ 按自然密度收敛到实数 $\\alpha$。问 $\\alpha=\\frac{1}{\\log 2}$ 或 $\\alpha=\\frac{1}{\\log 3}$ 是否成立？",
+          "title": "埃尔德什与苏巴拉奥的欧拉函数迭代极限端点问题",
+          "value": "记录 1972 年原刊对归一化欧拉函数迭代次数的自然密度极限所提出的端点取值问题。"
+        }
+      }
+    }
+  }
 }
