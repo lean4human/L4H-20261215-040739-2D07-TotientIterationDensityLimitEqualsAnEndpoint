@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible iteration is k = 1. For n = 2, that first application already reaches one.",
+      "clause": "totient-iteration",
+      "conclusion": "The expression Nat.totient^[k] n = 1 says that the k-th iterate of Euler's totient reaches exactly one.",
+      "definitions": "The function Nat.totient is Euler's totient, and the k-fold iteration applies that same function successively k times.",
+      "dependencies": "This correspondence uses Mathlib's natural-number totient and the standard function-iteration notation.",
+      "hypotheses": "The manuscript uses φ₁ as the first iterate, so the recurrence and the hit condition apply only at positive iteration indices.",
+      "nonvacuity": "For every n ≥ 2 the positive iterates decrease while they exceed one and therefore reach the stated stopping value.",
+      "quantifiers": "The recurrence refers to each positive iteration index k and is evaluated at each natural starting value in the stated domain.",
+      "scope_and_credit": "The recurrence follows the iteration convention on printed page 119 of the Erdős–Subbarao article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The starting value two attains height one, and the statement uses the height only at starting values at least two.",
+      "clause": "first-hit",
+      "conclusion": "The resulting natural number is exactly the first positive iteration count at which the orbit hits one.",
+      "definitions": "Because the set of qualifying natural counts is nonempty, its infimum is its least member and equals the manuscript's minimum.",
+      "dependencies": "The definition uses the order on ℕ and iterates of Nat.totient. Positivity and strict decrease above one justify the minimum.",
+      "hypotheses": "The target requires k ≥ 1 and equality of the corresponding totient iterate to one inside the defining set.",
+      "nonvacuity": "A strictly decreasing sequence of positive natural numbers cannot continue indefinitely above one, so a hit exists in the relevant domain.",
+      "quantifiers": "For each eligible starting integer take the infimum over natural iteration counts satisfying the positive hit condition.",
+      "scope_and_credit": "Erdős and Subbarao define R(n) on printed page 123 and credit S. S. Pillai for its early study and bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and one are excluded from the numerator, and their removal changes a normalized prefix count by at most 2/N.",
+      "clause": "normalized-domain",
+      "conclusion": "The good set contains precisely the permitted starting integers whose normalized height falls within the stated tolerance.",
+      "definitions": "The natural-valued height is cast to ℝ before normalization by Real.log n, as required by both localized assumptions.",
+      "dependencies": "The correspondence uses natural-to-real coercions, absolute value and the Mathlib natural logarithm on the reals.",
+      "hypotheses": "At each contributing n the condition n ≥ 2 ensures that the logarithm is positive and the real ratio is defined in the ordinary sense.",
+      "nonvacuity": "Every n ≥ 2 has a finite positive height and positive log n, so the normalized quantity exists across the entire stated tail.",
+      "quantifiers": "The set in the limit ranges over natural n satisfying 2 ≤ n, with a real limit candidate α and real tolerance ε.",
+      "scope_and_credit": "This is the normalization R(n)/log n in printed item (ii). The explicit lower cutoff expresses its asymptotic domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial cutoff N = 0 has no effect at atTop. For positive cutoffs the denominator counts every natural number less than N.",
+      "clause": "natural-density",
+      "conclusion": "Specializing the density parameter to one gives the displayed prefix proportion converging to one in both languages.",
+      "definitions": "Set.Iio N is {n : ℕ | n < N} with cardinality N. Intersecting the good set with it counts exactly the requested finite prefix.",
+      "dependencies": "This uses finite cardinalities of initial segments of ℕ, real division, and Tendsto atTop to a real neighborhood filter.",
+      "hypotheses": "The defining limit uses natural cutoffs and the standard real neighborhood filter. The good set uses the strict error inequality.",
+      "nonvacuity": "Density-one good sets for all tolerances yield a single density-one set of convergence by retaining successively better blocks.",
+      "quantifiers": "The density fraction is indexed by natural cutoffs N tending to infinity and is applied separately for every positive real ε.",
+      "scope_and_credit": "This realizes the printed phrase “for almost all n” using the paper's density-zero exceptional-set convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tolerances start strictly above zero. Two distinct candidates have disjoint good sets at a sufficiently small common tolerance.",
+      "clause": "conditional-limit",
+      "conclusion": "For each candidate with the stated convergence, the implication asks whether an endpoint equality holds.",
+      "definitions": "The antecedent is convergence in natural density of the normalized totient height to the fixed candidate α.",
+      "dependencies": "The conditional statement uses the two frozen definitions. The cited existence theorem supplies context for a genuine limit witness.",
+      "hypotheses": "The parenthesized density condition precedes the implication arrow and expresses the printed condition that the limit exists.",
+      "nonvacuity": "Plasma AI's parts.ii supplies a candidate. Deleting the two initial natural numbers preserves each required density-one limit.",
+      "quantifiers": "The outer quantifier covers every real α. Each resulting implication assumes the density criterion for every positive ε.",
+      "scope_and_credit": "The condition is from the second sentence of item (ii). Related problem 2BF7 records the independent existence question from the first sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict monotonicity of log at two and three makes the two endpoints distinct. The closed interval also contains interior values.",
+      "clause": "endpoint-disjunction",
+      "conclusion": "The Lean connective ∨ expresses precisely the printed alternatives α = 1/log 2 or α = 1/log 3.",
+      "definitions": "The two real constants are formed by taking the reciprocal of the natural logarithms of two and three.",
+      "dependencies": "The disjunction uses real equality, division and logarithm. The closed bounds in normal_order_rate give an interval containing the candidate constant.",
+      "hypotheses": "Both equalities use the same α as the antecedent, and the logarithms of two and three are strictly positive.",
+      "nonvacuity": "There is a unique limit in the cited existence result. Either endpoint equality would identify that same constant.",
+      "quantifiers": "The endpoint disjunction is the consequent for every real α satisfying the full convergence premise.",
+      "scope_and_credit": "Both authors asked the endpoint question. Pillai's pointwise bounds and Plasma AI's existence and interval bounds leave endpoint equality open in the cited evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90b2fc77ae5831319b32a04f841c1a49ca8fa9aa9896590fd0aaa2d78a8c6156",
+  "repository": "lean4human/L4H-20261215-040739-2D07-TotientIterationDensityLimitEqualsAnEndpoint",
+  "reviewer_operation": "site-review-D4b6cBh_fsY3RieXuTSQi_hRhxv59LAIRMH0SbTPSk8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The printed introduction gives φ₁ = φ and the iteration recurrence. Printed page 123 defines R(n) and credits S. S. Pillai for pointwise bounds. Printed page 125 introduces unanswered questions and gives the existence question in item (ii)'s first sentence, then asks whether that limit is 1/log 2 or 1/log 3. The frozen implication preserves the dependency between those sentences. For j ≥ 1 let B_j contain n ≥ 2 whose error is at least 1/j. If each B_j has density zero, choose increasing N_j so that its prefix count is at most N/j for every N ≥ N_j. In each block [N_j,N_{j+1}) discard B_j. For N in block j all discards from preceding blocks lie in B_j, because B_i ⊆ B_j for i ≤ j. The discarded fraction is at most 1/j plus the fraction of the fixed initial prefix, and the retained set has density one with ordinary convergence along it. Conversely, on any density-one set of convergence only finitely many points violate a fixed positive error tolerance, so each good set has density one. After division by log n, the bounds on page 123 give the closed interval with endpoints 1/log 3 and 1/log 2 for any limit. The cited normal_order_rate likewise allows the interior. Existence is already the separate 2BF7 target. The precise endpoint claim remains an open question in the cited evidence, and the original proposal belongs to both authors of the 1972 article.",
+  "source_digest": "502d08b8cc232e085e8ea2b250c4910cd9bd56a4f0d028f6c1340a9bf2a03809",
+  "target_id": "proposition"
+}
